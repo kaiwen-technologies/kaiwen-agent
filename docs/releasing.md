@@ -46,7 +46,12 @@ The process below governs registry package releases in general.
   Only the two publish jobs hold `id-token: write`, and each uses its GitHub
   environment (`npm`, `pypi`). All third-party Actions are pinned to full commit SHAs.
 
-## PyPI publication of 0.8.0b1
+## PyPI publication of 0.8.0b1 (historical, completed)
+
+> **Historical record (completed 2026-11-19):** `kaiwen-agent 0.8.0b1` was already published to PyPI
+> before the repository transferred to `kaiwen-technologies/kaiwen-agent`. The steps below are preserved
+> strictly for historical provenance; do **not** recreate the obsolete `ImtheKaiwen/kaiwen-agent` /
+> `publish-pypi-beta.yml` Trusted Publisher.
 
 `.github/workflows/publish-pypi-beta.yml` publishes exactly the wheel and sdist already attached to the
 GitHub Pre-release `v0.8.0b1`; it builds nothing. It is manual (`workflow_dispatch`, no inputs) and runs only from
@@ -58,7 +63,7 @@ environment, re-checks the hashes and uploads with the pinned `pypa/gh-action-py
 `skip-existing`. Because `main` moves on, the standard `release.yml` is not used for this version: it would
 rebuild from the current `main`.
 
-Operator steps (PyPI account and repository settings, not done by any commit):
+Historical operator steps executed for `0.8.0b1` (completed; preserved for provenance only):
 
 1. On PyPI, project `kaiwen-agent`, Publishing, add a GitHub trusted publisher: owner `ImtheKaiwen`,
    repository `kaiwen-agent`, workflow `publish-pypi-beta.yml`, environment `pypi`.
@@ -103,7 +108,10 @@ and workflows unchanged, and distinguish the following states explicitly:
   `kaiwen-agent`, workflow `release.yml`, environment `pypi`.
 - **Deferred future npm configuration (`@imthekaiwen/agent-protocol` and `@imthekaiwen/agent-ui`):**
   owner `kaiwen-technologies`, repository `kaiwen-agent`, workflow `release.yml`, environment
-  `npm` (configured separately per package). Per [npm Trusted Publishers documentation](https://docs.npmjs.com/trusted-publishers/),
+  `npm` (configured separately per package). If the existing `.github/workflows/release.yml`
+  workflow is retained, each future npm Trusted Publisher configuration must explicitly permit
+  direct `npm publish` (matching the workflow's `npm publish "$tarball" --provenance --access public --tag alpha`
+  step). Per [npm Trusted Publishers documentation](https://docs.npmjs.com/trusted-publishers/),
   a newly created npm Trusted Publisher expires if its first successful publication does not
   complete within two days. While feature development is paused and no npm release is
   scheduled, defer creating new npm Trusted Publishers until an explicitly authorized future
