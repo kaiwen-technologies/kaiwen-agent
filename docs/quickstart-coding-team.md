@@ -29,7 +29,7 @@ into a virtual environment.
 PowerShell:
 
 ```powershell
-git clone https://github.com/ImtheKaiwen/kaiwen-agent.git
+git clone https://github.com/kaiwen-technologies/kaiwen-agent.git
 cd kaiwen-agent
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install .
@@ -38,7 +38,7 @@ python -m venv .venv
 Bash:
 
 ```bash
-git clone https://github.com/ImtheKaiwen/kaiwen-agent.git
+git clone https://github.com/kaiwen-technologies/kaiwen-agent.git
 cd kaiwen-agent
 python3 -m venv .venv
 .venv/bin/python -m pip install .

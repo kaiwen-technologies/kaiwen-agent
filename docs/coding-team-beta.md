@@ -1,7 +1,7 @@
 # Coding team beta integration (M6.4-A, M6.4-B and M6.4-C)
 
 Status: first beta **published** as GitHub Pre-release
-[`v0.8.0b1`](https://github.com/ImtheKaiwen/kaiwen-agent/releases/tag/v0.8.0b1),
+[`v0.8.0b1`](https://github.com/kaiwen-technologies/kaiwen-agent/releases/tag/v0.8.0b1),
 a bounded integration baseline, not a production release. It shows that the existing
 platform composes into a coding team (Lead, Coder, Tester, Reviewer) whose delivery is completed
 only by a real completion gate and a real team acceptance, without a second engine, scheduler,

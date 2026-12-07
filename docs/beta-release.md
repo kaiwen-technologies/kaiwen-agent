@@ -1,7 +1,7 @@
 # First beta: published release and verification
 
 Status: **published and verified** as GitHub Pre-release
-[`v0.8.0b1`](https://github.com/ImtheKaiwen/kaiwen-agent/releases/tag/v0.8.0b1)
+[`v0.8.0b1`](https://github.com/kaiwen-technologies/kaiwen-agent/releases/tag/v0.8.0b1)
 (2026-11-18). This document preserves the release plan, execution record and beta limitations.
 This is not a stable or production release.
 

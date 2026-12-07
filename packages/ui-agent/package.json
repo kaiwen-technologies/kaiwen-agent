@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ImtheKaiwen/kaiwen-agent.git",
+    "url": "git+https://github.com/kaiwen-technologies/kaiwen-agent.git",
     "directory": "packages/ui-agent"
   },
   "keywords": ["agent", "ai", "react", "headless", "dynamic-island"],
