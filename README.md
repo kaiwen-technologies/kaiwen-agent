@@ -8,10 +8,19 @@ Provider-neutral, reusable agent runtime and UI protocol. This repository contai
 the reusable platform only; product-specific prompts, tools, persistence models,
 routes, and visual themes belong in consuming applications.
 
-The platform is under active development. The current Python **first beta** is
-[`0.8.0b1`](https://github.com/ImtheKaiwen/kaiwen-agent/releases/tag/v0.8.0b1), a **Beta**: a GitHub
-Pre-release and the same files on [PyPI](https://pypi.org/project/kaiwen-agent/0.8.0b1/). It is a limited preview, not production-ready. Pin exact
-versions in consuming applications; the npm packages are versioned and released independently.
+[Packages](#packages) | [Install](#install) | [Quickstart](#python-quickstart) | [Capabilities](#implemented-capabilities) | [Examples](#examples) | [Local development](#local-development) | [Documentation](#documentation)
+
+## Project status
+
+- **Maturity (Beta):** The current Python release is
+  [`0.8.0b1`](https://github.com/ImtheKaiwen/kaiwen-agent/releases/tag/v0.8.0b1) (GitHub
+  Pre-release and identical files on [PyPI](https://pypi.org/project/kaiwen-agent/0.8.0b1/)).
+  It is a limited beta preview, not production-ready. Pin exact versions in consuming
+  applications; the npm packages (`0.2.0-alpha.1` declared in this repository) are versioned
+  and released independently.
+- **Maintenance status (feature development paused):** Active feature development is
+  temporarily paused. The project, its published packages, and its documentation remain
+  available and maintained for fixes and operational upkeep.
 
 ## Packages
 

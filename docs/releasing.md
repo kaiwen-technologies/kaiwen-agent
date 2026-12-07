@@ -84,6 +84,23 @@ Operator steps (PyPI account and repository settings, not done by any commit):
 
 No long-lived npm or PyPI token is required after trusted publishing is enabled.
 
+### Organization transfer (`kaiwen-technologies`)
+
+When the repository transfers from `ImtheKaiwen/kaiwen-agent` to `kaiwen-technologies/kaiwen-agent`,
+add the following Trusted Publishers before removing any previous publisher entries (and keep existing
+package names, npm scopes, versions, and workflows unchanged):
+
+1. **PyPI (`kaiwen-agent`):** owner `kaiwen-technologies`, repository `kaiwen-agent`,
+   workflow `release.yml`, environment `pypi`.
+2. **npm (`@imthekaiwen/agent-protocol`):** owner `kaiwen-technologies`, repository `kaiwen-agent`,
+   workflow `release.yml`, environment `npm`.
+3. **npm (`@imthekaiwen/agent-ui`):** owner `kaiwen-technologies`, repository `kaiwen-agent`,
+   workflow `release.yml`, environment `npm`.
+
+After the new `kaiwen-technologies/kaiwen-agent` publishers are configured and verified, remove
+obsolete publishers referencing `ImtheKaiwen/kaiwen-agent-platform` (PyPI and npm) and
+`ImtheKaiwen/kaiwen-agent` (PyPI `publish-pypi-beta.yml` and any `release.yml` entry).
+
 ## Recommended GitHub settings
 
 These are repository settings and are not changed by any workflow or commit.
