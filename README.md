@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ImtheKaiwen/kaiwen-agent/main/docs/assets/mascot/kaiwen-team.webp" alt="The Kaiwen Agent mascot team" width="800">
+  <img src="https://raw.githubusercontent.com/kaiwen-technologies/kaiwen-agent/main/docs/assets/mascot/kaiwen-team.webp" alt="The Kaiwen Agent mascot team" width="800">
 </p>
 
 # Kaiwen Agent Platform
@@ -8,10 +8,19 @@ Provider-neutral, reusable agent runtime and UI protocol. This repository contai
 the reusable platform only; product-specific prompts, tools, persistence models,
 routes, and visual themes belong in consuming applications.
 
-The platform is under active development. The current Python **first beta** is
-[`0.8.0b1`](https://github.com/ImtheKaiwen/kaiwen-agent/releases/tag/v0.8.0b1), a **Beta**: a GitHub
-Pre-release and the same files on [PyPI](https://pypi.org/project/kaiwen-agent/0.8.0b1/). It is a limited preview, not production-ready. Pin exact
-versions in consuming applications; the npm packages are versioned and released independently.
+[Packages](#packages) | [Install](#install) | [Quickstart](#python-quickstart) | [Capabilities](#implemented-capabilities) | [Examples](#examples) | [Local development](#local-development) | [Documentation](#documentation)
+
+## Project status
+
+- **Maturity (Beta):** The current Python release is
+  [`0.8.0b1`](https://github.com/kaiwen-technologies/kaiwen-agent/releases/tag/v0.8.0b1) (GitHub
+  Pre-release and identical files on [PyPI](https://pypi.org/project/kaiwen-agent/0.8.0b1/)).
+  It is a limited beta preview, not production-ready. Pin exact versions in consuming
+  applications; the npm packages (`0.2.0-alpha.1` declared in this repository) are versioned
+  and released independently.
+- **Maintenance status (feature development paused):** Active feature development is
+  temporarily paused. The project, its published packages, and its documentation remain
+  available and maintained for fixes and operational upkeep.
 
 ## Packages
 
@@ -21,8 +30,8 @@ versions in consuming applications; the npm packages are versioned and released 
 | `@imthekaiwen/agent-protocol` | npm | `packages/protocol/` | Versioned JSON Schema and TypeScript contracts |
 | `@imthekaiwen/agent-ui` | npm | `packages/ui-agent/` | Headless browser runtime and optional React bindings |
 
-Package versions are independent. See [`CHANGELOG.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/CHANGELOG.md) for the Python
-package history and [`docs/releasing.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/releasing.md) for the release procedure.
+Package versions are independent. See [`CHANGELOG.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/CHANGELOG.md) for the Python
+package history and [`docs/releasing.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/releasing.md) for the release procedure.
 
 ## Repository layout
 
@@ -46,10 +55,10 @@ python -m pip install "kaiwen-agent==0.8.0b1"
 ```
 
 The wheel and sdist on PyPI are byte-identical to the files of the
-[`v0.8.0b1` GitHub Pre-release](https://github.com/ImtheKaiwen/kaiwen-agent/releases/tag/v0.8.0b1), whose
+[`v0.8.0b1` GitHub Pre-release](https://github.com/kaiwen-technologies/kaiwen-agent/releases/tag/v0.8.0b1), whose
 `SHA256SUMS` lists their checksums. The coding-team example is in the source checkout at the matching tag, not in
 the wheel; the exact steps are in
-[`docs/quickstart-coding-team.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/quickstart-coding-team.md).
+[`docs/quickstart-coding-team.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/quickstart-coding-team.md).
 
 Optional extras are added the same way, for example `"kaiwen-agent[openai]==0.8.0b1"`. The npm packages are
 versioned independently and are not part of this beta:
@@ -169,7 +178,7 @@ its trust boundaries are documented in `docs/long-term-memory.md`.
 
 ## Implemented capabilities
 
-The checked-out code is authoritative; [`docs/roadmap.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/roadmap.md) tracks
+The checked-out code is authoritative; [`docs/roadmap.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/roadmap.md) tracks
 status per phase.
 
 - Async agent loop with a central tool pipeline: schema validation, policy,
@@ -210,17 +219,17 @@ status per phase.
 - Provider failover occurs only for exceptions a host or adapter classifies as
   retryable.
 - Open audit risks and planned hardening are tracked in
-  [`docs/roadmap.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/roadmap.md).
+  [`docs/roadmap.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/roadmap.md).
 
 ## Examples
 
 Provider-free examples run without credentials:
-[`examples/basic-agent`](https://github.com/ImtheKaiwen/kaiwen-agent/tree/main/examples/basic-agent) (minimal `Agent` with a tool),
-[`examples/simple-runtime`](https://github.com/ImtheKaiwen/kaiwen-agent/tree/main/examples/simple-runtime) (`AgentRuntime` chat quickstart),
-and [`examples/speech-pipeline`](https://github.com/ImtheKaiwen/kaiwen-agent/tree/main/examples/speech-pipeline) (ephemeral STT/TTS
+[`examples/basic-agent`](https://github.com/kaiwen-technologies/kaiwen-agent/tree/main/examples/basic-agent) (minimal `Agent` with a tool),
+[`examples/simple-runtime`](https://github.com/kaiwen-technologies/kaiwen-agent/tree/main/examples/simple-runtime) (`AgentRuntime` chat quickstart),
+and [`examples/speech-pipeline`](https://github.com/kaiwen-technologies/kaiwen-agent/tree/main/examples/speech-pipeline) (ephemeral STT/TTS
 composition). Further examples cover task graphs, autonomous and team workflows,
-Coding Kits, and the React UI under [`examples/`](https://github.com/ImtheKaiwen/kaiwen-agent/tree/main/examples). Give
-[`AGENTS.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/AGENTS.md) and [`docs/consumer-agent-brief.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/consumer-agent-brief.md)
+Coding Kits, and the React UI under [`examples/`](https://github.com/kaiwen-technologies/kaiwen-agent/tree/main/examples). Give
+[`AGENTS.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/AGENTS.md) and [`docs/consumer-agent-brief.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/consumer-agent-brief.md)
 to a coding agent that integrates the package.
 
 ## Local development
@@ -236,7 +245,7 @@ python -m venv .venv
 
 Node packages are built and tested from the repository root with `npm ci`,
 `npm run build`, `npm test`, and `npm run typecheck`. The full verification list is in
-[`AGENTS.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/AGENTS.md).
+[`AGENTS.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/AGENTS.md).
 
 No provider credentials are required for the core test suite or the provider-free
 examples. For the optional live OpenAI smoke test, copy `.env.example` to `.env`, add
@@ -248,31 +257,31 @@ the key, then run:
 
 ## Documentation
 
-- Contributors and coding agents: [`AGENTS.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/AGENTS.md), [`CLAUDE.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/CLAUDE.md),
-  and [`docs/consumer-agent-brief.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/consumer-agent-brief.md) for integrators.
-- Architecture and boundaries: [`docs/architecture.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/architecture.md) and
-  the records in [`docs/decisions/`](https://github.com/ImtheKaiwen/kaiwen-agent/tree/main/docs/decisions).
-- Status and plan: [`docs/roadmap.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/roadmap.md);
-  runtime composition: [`docs/unified-runtime.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/unified-runtime.md).
-- Coding Kits: [`docs/coding-kits/QUICKSTART.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/coding-kits/QUICKSTART.md) and
-  [`docs/coding-kits/SIMPLE_API.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/coding-kits/SIMPLE_API.md).
-- Browser integration: [`docs/ui-agent.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/ui-agent.md) and
-  [`packages/ui-agent/INTEGRATION.md`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/packages/ui-agent/INTEGRATION.md).
-- Execution and state: [`persistence`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/persistence.md),
-  [`tasks`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/tasks.md), [`jobs`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/jobs.md),
-  [`triggers`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/triggers.md),
-  [`objectives, watches, and attention`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/objectives-watches-attention.md).
-- Context and memory: [`context-memory`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/context-memory.md) and
-  [`long-term-memory`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/long-term-memory.md).
-- Policy, routing, and operations: [`policy`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/policy.md),
-  [`runtime-registries`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/runtime-registries.md) (routing, budgets, prompt and
-  skill registries, artifacts), [`production-controls`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/production-controls.md),
-  and [`ecosystem-integrations`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/ecosystem-integrations.md) (workspace
+- Contributors and coding agents: [`AGENTS.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/AGENTS.md), [`CLAUDE.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/CLAUDE.md),
+  and [`docs/consumer-agent-brief.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/consumer-agent-brief.md) for integrators.
+- Architecture and boundaries: [`docs/architecture.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/architecture.md) and
+  the records in [`docs/decisions/`](https://github.com/kaiwen-technologies/kaiwen-agent/tree/main/docs/decisions).
+- Status and plan: [`docs/roadmap.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/roadmap.md);
+  runtime composition: [`docs/unified-runtime.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/unified-runtime.md).
+- Coding Kits: [`docs/coding-kits/QUICKSTART.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/coding-kits/QUICKSTART.md) and
+  [`docs/coding-kits/SIMPLE_API.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/coding-kits/SIMPLE_API.md).
+- Browser integration: [`docs/ui-agent.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/ui-agent.md) and
+  [`packages/ui-agent/INTEGRATION.md`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/packages/ui-agent/INTEGRATION.md).
+- Execution and state: [`persistence`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/persistence.md),
+  [`tasks`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/tasks.md), [`jobs`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/jobs.md),
+  [`triggers`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/triggers.md),
+  [`objectives, watches, and attention`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/objectives-watches-attention.md).
+- Context and memory: [`context-memory`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/context-memory.md) and
+  [`long-term-memory`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/long-term-memory.md).
+- Policy, routing, and operations: [`policy`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/policy.md),
+  [`runtime-registries`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/runtime-registries.md) (routing, budgets, prompt and
+  skill registries, artifacts), [`production-controls`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/production-controls.md),
+  and [`ecosystem-integrations`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/ecosystem-integrations.md) (workspace
   filesystem tools and MCP bindings).
-- Realtime: [`realtime`](https://github.com/ImtheKaiwen/kaiwen-agent/blob/main/docs/realtime.md). Other subsystem documents are listed
-  under [`docs/`](https://github.com/ImtheKaiwen/kaiwen-agent/tree/main/docs).
-- Validation evidence: [`docs/validation/`](https://github.com/ImtheKaiwen/kaiwen-agent/tree/main/docs/validation) (dated snapshots).
-- Historical planning documents: [`docs/archive/`](https://github.com/ImtheKaiwen/kaiwen-agent/tree/main/docs/archive).
+- Realtime: [`realtime`](https://github.com/kaiwen-technologies/kaiwen-agent/blob/main/docs/realtime.md). Other subsystem documents are listed
+  under [`docs/`](https://github.com/kaiwen-technologies/kaiwen-agent/tree/main/docs).
+- Validation evidence: [`docs/validation/`](https://github.com/kaiwen-technologies/kaiwen-agent/tree/main/docs/validation) (dated snapshots).
+- Historical planning documents: [`docs/archive/`](https://github.com/kaiwen-technologies/kaiwen-agent/tree/main/docs/archive).
 
 ## Design constraints
 

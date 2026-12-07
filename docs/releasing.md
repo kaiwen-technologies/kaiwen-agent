@@ -23,7 +23,7 @@ For registry releases, Git tags use `v<python version>` and are created manually
 after registry verification.
 
 The **first coding-team beta** (`v0.8.0b1`) was published separately as a
-[GitHub Pre-release](https://github.com/ImtheKaiwen/kaiwen-agent/releases/tag/v0.8.0b1)
+[GitHub Pre-release](https://github.com/kaiwen-technologies/kaiwen-agent/releases/tag/v0.8.0b1)
 using CI-built wheel and sdist plus `SHA256SUMS`, without invoking the `release.yml` registry
 publication workflow; the same two files were later published to PyPI by `publish-pypi-beta.yml` (below). See [`beta-release.md`](beta-release.md) for the completed record.
 The process below governs registry package releases in general.
@@ -46,7 +46,12 @@ The process below governs registry package releases in general.
   Only the two publish jobs hold `id-token: write`, and each uses its GitHub
   environment (`npm`, `pypi`). All third-party Actions are pinned to full commit SHAs.
 
-## PyPI publication of 0.8.0b1
+## PyPI publication of 0.8.0b1 (historical, completed)
+
+> **Historical record (completed 2026-11-19):** `kaiwen-agent 0.8.0b1` was already published to PyPI
+> before the repository transferred to `kaiwen-technologies/kaiwen-agent`. The steps below are preserved
+> strictly for historical provenance; do **not** recreate the obsolete `ImtheKaiwen/kaiwen-agent` /
+> `publish-pypi-beta.yml` Trusted Publisher.
 
 `.github/workflows/publish-pypi-beta.yml` publishes exactly the wheel and sdist already attached to the
 GitHub Pre-release `v0.8.0b1`; it builds nothing. It is manual (`workflow_dispatch`, no inputs) and runs only from
@@ -58,7 +63,7 @@ environment, re-checks the hashes and uploads with the pinned `pypa/gh-action-py
 `skip-existing`. Because `main` moves on, the standard `release.yml` is not used for this version: it would
 rebuild from the current `main`.
 
-Operator steps (PyPI account and repository settings, not done by any commit):
+Historical operator steps executed for `0.8.0b1` (completed; preserved for provenance only):
 
 1. On PyPI, project `kaiwen-agent`, Publishing, add a GitHub trusted publisher: owner `ImtheKaiwen`,
    repository `kaiwen-agent`, workflow `publish-pypi-beta.yml`, environment `pypi`.
@@ -74,7 +79,7 @@ Operator steps (PyPI account and repository settings, not done by any commit):
 ## One-time registry setup
 
 1. Verify that the `imthekaiwen` npm account can publish under its own scope.
-2. PyPI trusted publisher for `kaiwen-agent`: owner `ImtheKaiwen`, repository
+2. PyPI trusted publisher for `kaiwen-agent`: owner `kaiwen-technologies`, repository
    `kaiwen-agent`, workflow `release.yml`, environment `pypi`.
 3. npm trusted publisher for each scoped package: the same owner, repository
    `kaiwen-agent`, workflow `release.yml`, environment `npm`. Trusted publishing
@@ -83,6 +88,38 @@ Operator steps (PyPI account and repository settings, not done by any commit):
    `kaiwen-agent-platform`, update it. A mismatch makes the OIDC exchange fail.
 
 No long-lived npm or PyPI token is required after trusted publishing is enabled.
+
+### Organization transfer (`kaiwen-technologies`) and verification boundaries
+
+After the repository transferred natively from `ImtheKaiwen/kaiwen-agent` to
+`kaiwen-technologies/kaiwen-agent`, keep existing package names, npm scopes, versions,
+and workflows unchanged, and distinguish the following states explicitly:
+
+- **Historically observed publishing provenance:** Public attestations record past uploads
+  only and do not prove current registry authorization. Observed provenance: PyPI `0.8.0b1`
+  (`ImtheKaiwen/kaiwen-agent`, `publish-pypi-beta.yml`, `pypi`), PyPI `0.7.0a1`
+  (`ImtheKaiwen/kaiwen-agent-platform`, `release.yml`, `pypi`), and npm `0.2.0-alpha.1` for
+  both `@imthekaiwen/agent-protocol` and `@imthekaiwen/agent-ui`
+  (`ImtheKaiwen/kaiwen-agent-platform`, `release.yml`).
+- **Currently configured Trusted Publishers:** Must be inspected directly in authenticated
+  PyPI and npm account settings; identify and revoke obsolete entries only from live account
+  settings, not from historical provenance alone.
+- **Target PyPI configuration (`kaiwen-agent`):** owner `kaiwen-technologies`, repository
+  `kaiwen-agent`, workflow `release.yml`, environment `pypi`.
+- **Deferred future npm configuration (`@imthekaiwen/agent-protocol` and `@imthekaiwen/agent-ui`):**
+  owner `kaiwen-technologies`, repository `kaiwen-agent`, workflow `release.yml`, environment
+  `npm` (configured separately per package). If the existing `.github/workflows/release.yml`
+  workflow is retained, each future npm Trusted Publisher configuration must explicitly permit
+  direct `npm publish` (matching the workflow's `npm publish "$tarball" --provenance --access public --tag alpha`
+  step). Per [npm Trusted Publishers documentation](https://docs.npmjs.com/trusted-publishers/),
+  a newly created npm Trusted Publisher expires if its first successful publication does not
+  complete within two days. While feature development is paused and no npm release is
+  scheduled, defer creating new npm Trusted Publishers until an explicitly authorized future
+  npm release is ready to run.
+- **Configuration verification vs. end-to-end publication:** Reviewing or saving registry
+  settings without publishing verifies configuration state only; end-to-end OIDC publishing
+  is verified only when an explicitly authorized future release succeeds. Do not execute a
+  production package publication solely to test publisher settings.
 
 ## Recommended GitHub settings
 
